@@ -64,7 +64,7 @@
       "name": "vatfix-vies-adapter",
       "description": "VIES integration adapter",
       "repository": "https://github.com/vatfix/vatfix-vies-adapter",
-      "status": "PENDING"
+      "status": "REGISTERED"
     },
     {
       "id": "SUB-ADAPT-002",
@@ -150,6 +150,6 @@
   ],
   "integrity": {
     "hash_algorithm": "SHA-256",
-    "content_hash": "53ac10ae991ce9bb9173cbd6c1e769a0cb92d123fc8ac4c793ac5816bf647907"
+    "content_hash": "ea8ff52a9c24f997e894b99f43b1c253dbb05be9b5b91400b28b38cd87d2e5c9"
   }
 }

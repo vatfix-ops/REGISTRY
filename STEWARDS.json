@@ -1,0 +1,20 @@
+{
+  "stewards": [
+    {
+      "github_username": "midiakiasat",
+      "role": "initial_steward",
+      "added_date": "2026-01-26",
+      "status": "active"
+    }
+  ],
+  "quorum_rules": {
+    "append_operations": 1,
+    "policy_changes": 2,
+    "succession": 3
+  },
+  "succession_policy": {
+    "requires_approval": true,
+    "minimum_approvers": 2,
+    "signature_chain_required": true
+  }
+}

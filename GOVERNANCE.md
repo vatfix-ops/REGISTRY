@@ -1,8 +1,48 @@
 # GOVERNANCE
 
-## Steward
+## Stewards
 
 Initial steward: midiakiasat
+
+### Multi-Steward Quorum Rules
+
+Registry modifications require quorum approval:
+
+- **Single steward**: Append-only operations (new IDs, status changes)
+- **Two stewards**: Policy changes, removal proposals
+- **Three stewards**: Succession planning, fork-resistance measures
+
+Quorum is enforced via:
+- Signed commits from multiple stewards
+- CI verification of commit signatures
+- Registry snapshot includes steward signatures
+
+### Succession / Fork-Resistance Mechanics
+
+**Succession:**
+- Steward succession requires:
+  1. Current steward declaration of intent
+  2. Two additional steward approvals
+  3. Registry snapshot update with new steward list
+  4. Cryptographic handoff (signature chain)
+
+**Fork Resistance:**
+- Authority is cryptographic, not organizational
+- Registry hash anchors are immutable
+- Any fork must:
+  - Start new ID namespace (cannot reuse SUB-###)
+  - Cannot claim VATFIX authority without registry hash
+  - Brand protection via `vatfix/LEGAL` policies
+- Hostile forks are detectable via:
+  - Registry hash divergence
+  - ID namespace conflicts
+  - Authority claims without registry proof
+
+**Brand Capture Resistance:**
+- `vatfix` namespace is protected via `vatfix/LEGAL/TRADEMARK.md`
+- Only `vatfix/REGISTRY` can authorize new `vatfix/*` repositories
+- Unauthorized use of `vatfix` prefix is trademark violation
+- Registry snapshot is source of truth for authorized repos
 
 ## Promotion Rules
 
