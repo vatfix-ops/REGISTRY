@@ -63,14 +63,14 @@
       "name": "vatfix-vies-adapter",
       "description": "VIES integration adapter",
       "repository": "https://github.com/vatfix/vatfix-vies-adapter",
-      "status": "REGISTERED"
+      "status": "PENDING"
     },
     {
       "id": "SUB-ADAPT-002",
       "name": "vatfix-fallback-adapter",
       "description": "Fallback validation logic",
       "repository": "https://github.com/vatfix/vatfix-fallback-adapter",
-      "status": "REGISTERED"
+      "status": "PENDING"
     }
   ],
   "audit": [
@@ -149,6 +149,6 @@
   ],
   "integrity": {
     "hash_algorithm": "SHA-256",
-    "content_hash": "62b63424742ba181c102225d21f59c525e3ec8050e56fe44371ffca34a671c77"
+    "content_hash": "d91cce2e38834ca82e43dc017a5d2a4541abece7a05459f6638aa4f7e9740c66"
   }
 }

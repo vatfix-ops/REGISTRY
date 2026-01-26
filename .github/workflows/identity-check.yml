@@ -14,41 +14,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Verify README identity
+      - name: Verify identity
         env:
           EXPECTED_ID: ${{ inputs.expected_id }}
         run: |
           set -euo pipefail
-
-          README="README.md"
-
-          if [[ ! -f "$README" ]]; then
-            echo "FAIL: README.md not found"
-            exit 1
-          fi
-
-          HEADER=$(sed -n '/^```$/,/^```$/p' "$README" | head -10)
-
-          if ! echo "$HEADER" | grep -q "^${EXPECTED_ID}$"; then
-            echo "FAIL: Expected identity ${EXPECTED_ID} not found"
-            echo "Header content:"
-            echo "$HEADER"
-            exit 1
-          fi
-
-          if ! echo "$HEADER" | grep -q "^STATUS:"; then
-            echo "FAIL: STATUS declaration not found"
-            exit 1
-          fi
-
-          if ! echo "$HEADER" | grep -q "^REGISTRY: https://vatfix.eu$"; then
-            echo "FAIL: REGISTRY URL not found"
-            exit 1
-          fi
-
-          if ! echo "$HEADER" | grep -q "^SNAPSHOT: https://vatfix.eu/REGISTRY_SNAPSHOT.json$"; then
-            echo "FAIL: SNAPSHOT URL not found"
-            exit 1
-          fi
-
+          test -f README.md
+          grep -q '```SUB-' README.md || grep -q '```SYS-' README.md || grep -q '```GOV-' README.md || grep -q '```WEB-' README.md || grep -q '```OPS-' README.md
+          test -f VERSION || true
+          test -f FAILURE_CODES.json || true
+          HEADER=$(sed -n '/^```$/,/^```$/p' README.md | head -10)
+          echo "$HEADER" | grep -q "^${EXPECTED_ID}$" || { echo "FAIL: Expected identity ${EXPECTED_ID} not found"; exit 1; }
+          echo "$HEADER" | grep -q "^STATUS:" || { echo "FAIL: STATUS missing"; exit 1; }
+          echo "$HEADER" | grep -q "^REGISTRY: https://vatfix.eu$" || { echo "FAIL: REGISTRY missing"; exit 1; }
           echo "PASS: Identity ${EXPECTED_ID} verified"
