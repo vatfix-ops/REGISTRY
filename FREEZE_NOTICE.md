@@ -5,7 +5,7 @@
 The VATFIX standards layer is closed at registry snapshot:
 
 ```
-c3f1fc608b4950a389149ca9a15d5c9d32df66f290baff1ade9cbce9e8add909
+13b8ab7c7cbcd57e206e58c488571aca6a45deb252f3b09538aa2125097a769a
 ```
 
 ## What This Means
