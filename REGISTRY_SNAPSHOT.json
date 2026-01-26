@@ -102,14 +102,14 @@
       "name": "vatfix-sdk-js",
       "description": "JavaScript SDK",
       "repository": "https://github.com/vatfix/vatfix-sdk-js",
-      "status": "REGISTERED"
+      "status": "PENDING"
     },
     {
       "id": "SUB-SDK-002",
       "name": "vatfix-sdk-python",
       "description": "Python SDK",
       "repository": "https://github.com/vatfix/vatfix-sdk-python",
-      "status": "REGISTERED"
+      "status": "PENDING"
     }
   ],
   "operations": [
@@ -149,6 +149,6 @@
   ],
   "integrity": {
     "hash_algorithm": "SHA-256",
-    "content_hash": "ca4831ac6b2f31fa1417c60b6a8e3fe8487d5b076ce1d7a9831cb69c3d95245f"
+    "content_hash": "c3f1fc608b4950a389149ca9a15d5c9d32df66f290baff1ade9cbce9e8add909"
   }
 }
