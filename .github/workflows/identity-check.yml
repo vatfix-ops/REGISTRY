@@ -1,0 +1,54 @@
+name: Identity Check (Reusable)
+
+on:
+  workflow_call:
+    inputs:
+      expected_id:
+        description: 'Expected identity ID (e.g., SYS-004, SUB-STD-001)'
+        required: true
+        type: string
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify README identity
+        env:
+          EXPECTED_ID: ${{ inputs.expected_id }}
+        run: |
+          set -euo pipefail
+
+          README="README.md"
+
+          if [[ ! -f "$README" ]]; then
+            echo "FAIL: README.md not found"
+            exit 1
+          fi
+
+          HEADER=$(sed -n '/^```$/,/^```$/p' "$README" | head -10)
+
+          if ! echo "$HEADER" | grep -q "^${EXPECTED_ID}$"; then
+            echo "FAIL: Expected identity ${EXPECTED_ID} not found"
+            echo "Header content:"
+            echo "$HEADER"
+            exit 1
+          fi
+
+          if ! echo "$HEADER" | grep -q "^STATUS:"; then
+            echo "FAIL: STATUS declaration not found"
+            exit 1
+          fi
+
+          if ! echo "$HEADER" | grep -q "^REGISTRY: https://vatfix.eu$"; then
+            echo "FAIL: REGISTRY URL not found"
+            exit 1
+          fi
+
+          if ! echo "$HEADER" | grep -q "^SNAPSHOT: https://vatfix.eu/REGISTRY_SNAPSHOT.json$"; then
+            echo "FAIL: SNAPSHOT URL not found"
+            exit 1
+          fi
+
+          echo "PASS: Identity ${EXPECTED_ID} verified"

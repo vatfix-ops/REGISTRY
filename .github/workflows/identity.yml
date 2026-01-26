@@ -1,0 +1,28 @@
+name: Identity
+
+on:
+  push:
+    paths:
+      - 'README.md'
+  pull_request:
+    paths:
+      - 'README.md'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify README identity (SYS-REG-001)
+        run: |
+          set -euo pipefail
+          HEADER=$(sed -n '/^```$/,/^```$/p' README.md | head -10)
+          echo "$HEADER" | grep -q '^SYS-REG-001$' || { echo "FAIL: SYS-REG-001 not found"; exit 1; }
+          echo "$HEADER" | grep -q '^STATUS: REGISTERED$' || { echo "FAIL: STATUS missing"; exit 1; }
+          echo "$HEADER" | grep -q '^REGISTRY: https://vatfix.eu$' || { echo "FAIL: REGISTRY missing"; exit 1; }
+          echo "$HEADER" | grep -q '^SNAPSHOT: https://vatfix.eu/REGISTRY_SNAPSHOT.json$' || { echo "FAIL: SNAPSHOT missing"; exit 1; }
+          echo "PASS: SYS-REG-001 identity verified"

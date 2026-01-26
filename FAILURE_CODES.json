@@ -1,0 +1,35 @@
+{
+  "namespace": "REGISTRY",
+  "codes": [
+    {
+      "code": "REGISTRY.IDENTITY.MISSING",
+      "meaning": "README identity header not found",
+      "severity": "BLOCK"
+    },
+    {
+      "code": "REGISTRY.IDENTITY.MISMATCH",
+      "meaning": "README identity does not match snapshot",
+      "severity": "BLOCK"
+    },
+    {
+      "code": "REGISTRY.STATUS.MISSING",
+      "meaning": "STATUS declaration not found in header",
+      "severity": "BLOCK"
+    },
+    {
+      "code": "REGISTRY.SNAPSHOT.MISSING",
+      "meaning": "SNAPSHOT URL not found in header",
+      "severity": "BLOCK"
+    },
+    {
+      "code": "REGISTRY.SNAPSHOT.HASH_MISMATCH",
+      "meaning": "Snapshot content hash does not match declared hash",
+      "severity": "BLOCK"
+    },
+    {
+      "code": "REGISTRY.ENTRY.NOT_FOUND",
+      "meaning": "Component not found in registry snapshot",
+      "severity": "WARN"
+    }
+  ]
+}

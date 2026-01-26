@@ -1,0 +1,154 @@
+{
+  "registry": "vatfix.eu",
+  "snapshot_date": "2026-01-25",
+  "policy": "APPEND-ONLY",
+  "removal": "POLICY-GOVERNED",
+  "authority": {
+    "id": "SYS-004",
+    "name": "VATFIX",
+    "repository": "https://github.com/vatfix/VATFIX",
+    "status": "REGISTERED"
+  },
+  "systems": [
+    {
+      "id": "SYS-REG-001",
+      "name": "REGISTRY",
+      "description": "Authoritative registry and governance",
+      "repository": "https://github.com/vatfix/REGISTRY",
+      "status": "REGISTERED"
+    },
+    {
+      "id": "SYS-004",
+      "name": "VATFIX",
+      "description": "VAT compliance execution",
+      "repository": "https://github.com/vatfix/VATFIX",
+      "status": "REGISTERED"
+    }
+  ],
+  "standards": [
+    {
+      "id": "SUB-STD-001",
+      "name": "vatfix-xml",
+      "description": "XML schemas for VAT documents",
+      "repository": "https://github.com/vatfix/vatfix-xml",
+      "status": "REGISTERED"
+    },
+    {
+      "id": "SUB-STD-002",
+      "name": "vatfix-invoice",
+      "description": "Invoice field constraints",
+      "repository": "https://github.com/vatfix/vatfix-invoice",
+      "status": "REGISTERED"
+    },
+    {
+      "id": "SUB-STD-003",
+      "name": "vatfix-sepa",
+      "description": "SEPA settlement references",
+      "repository": "https://github.com/vatfix/vatfix-sepa",
+      "status": "REGISTERED"
+    }
+  ],
+  "rulesets": [
+    {
+      "id": "SUB-RULES-001",
+      "name": "vatfix-rules-eu",
+      "description": "EU VAT rules encoded as deterministic ruleset",
+      "repository": "https://github.com/vatfix/vatfix-rules-eu",
+      "status": "REGISTERED"
+    }
+  ],
+  "adapters": [
+    {
+      "id": "SUB-ADAPT-001",
+      "name": "vatfix-vies-adapter",
+      "description": "VIES integration adapter",
+      "repository": "https://github.com/vatfix/vatfix-vies-adapter",
+      "status": "REGISTERED"
+    },
+    {
+      "id": "SUB-ADAPT-002",
+      "name": "vatfix-fallback-adapter",
+      "description": "Fallback validation logic",
+      "repository": "https://github.com/vatfix/vatfix-fallback-adapter",
+      "status": "REGISTERED"
+    }
+  ],
+  "audit": [
+    {
+      "id": "SUB-AUDIT-001",
+      "name": "vatfix-attestations",
+      "description": "Signed claims and witness artifacts",
+      "repository": "https://github.com/vatfix/vatfix-attestations",
+      "status": "REGISTERED"
+    },
+    {
+      "id": "SUB-AUDIT-002",
+      "name": "vatfix-audit-log-spec",
+      "description": "Audit logging specification",
+      "repository": "https://github.com/vatfix/vatfix-audit-log-spec",
+      "status": "REGISTERED"
+    },
+    {
+      "id": "SUB-AUDIT-003",
+      "name": "vatfix-evidence-model",
+      "description": "Evidence model specification",
+      "repository": "https://github.com/vatfix/vatfix-evidence-model",
+      "status": "REGISTERED"
+    }
+  ],
+  "sdks": [
+    {
+      "id": "SUB-SDK-001",
+      "name": "vatfix-sdk-js",
+      "description": "JavaScript SDK",
+      "repository": "https://github.com/vatfix/vatfix-sdk-js",
+      "status": "REGISTERED"
+    },
+    {
+      "id": "SUB-SDK-002",
+      "name": "vatfix-sdk-python",
+      "description": "Python SDK",
+      "repository": "https://github.com/vatfix/vatfix-sdk-python",
+      "status": "REGISTERED"
+    }
+  ],
+  "operations": [
+    {
+      "id": "OPS-PLUS-001",
+      "name": "VATFix-Plus",
+      "description": "Commercial SaaS implementation",
+      "repository": "https://github.com/vatfix/VATFix-Plus",
+      "status": "COMMERCIAL",
+      "note": "Non-authoritative implementation of VATFIX standards"
+    }
+  ],
+  "governance": [
+    {
+      "id": "GOV-SEC-001",
+      "name": "SECURITY",
+      "description": "Security policy and disclosure",
+      "repository": "https://github.com/vatfix/SECURITY",
+      "status": "REGISTERED"
+    },
+    {
+      "id": "GOV-LEGAL-001",
+      "name": "LEGAL",
+      "description": "Licensing and trademark policy",
+      "repository": "https://github.com/vatfix/LEGAL",
+      "status": "REGISTERED"
+    }
+  ],
+  "web": [
+    {
+      "id": "WEB-001",
+      "name": "vatfix.eu",
+      "description": "Public registry projection",
+      "repository": "https://github.com/vatfix/vatfix.eu",
+      "status": "REGISTERED"
+    }
+  ],
+  "integrity": {
+    "hash_algorithm": "SHA-256",
+    "content_hash": "10dba46f37ba345e3f2639b67c7f7950633091c0b08988fffc7e448d3bfb36e1"
+  }
+}
