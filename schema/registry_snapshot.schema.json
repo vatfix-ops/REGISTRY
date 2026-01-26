@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["registry", "snapshot_date", "policy", "removal", "systems", "integrity"],
+  "properties": {
+    "registry": {"type": "string"},
+    "snapshot_date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "policy": {"type": "string"},
+    "removal": {"type": "string"},
+    "authority": {
+      "type": "object",
+      "required": ["id", "name", "repository", "status"]
+    },
+    "systems": {"type": "array"},
+    "standards": {"type": "array"},
+    "rulesets": {"type": "array"},
+    "adapters": {"type": "array"},
+    "audit": {"type": "array"},
+    "sdks": {"type": "array"},
+    "operations": {"type": "array"},
+    "governance": {"type": "array"},
+    "web": {"type": "array"},
+    "integrity": {
+      "type": "object",
+      "required": ["hash_algorithm", "content_hash"],
+      "properties": {
+        "hash_algorithm": {"type": "string"},
+        "content_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    }
+  }
+}
