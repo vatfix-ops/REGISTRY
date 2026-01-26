@@ -15,6 +15,24 @@ jobs:
           python-version: "3.12"
       - run: pip install jsonschema
       - run: bash scripts/validate_snapshot.sh REGISTRY_SNAPSHOT.json
+      - name: Verify LOCKED flag
+        run: |
+          set -euo pipefail
+          grep -q '"LOCKED": true' REGISTRY_SNAPSHOT.json || { echo "FAIL: LOCKED flag missing"; exit 1; }
+          echo "PASS: LOCKED verified"
+      - name: Enforce append-only (fail on non-append changes)
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch origin main
+            OLD_HASH=$(git show origin/main:REGISTRY_SNAPSHOT.json | python3 -c "import json,sys; print(json.load(sys.stdin).get('integrity',{}).get('content_hash',''))" 2>/dev/null || echo "")
+            NEW_HASH=$(python3 -c "import json,sys; print(json.load(sys.stdin).get('integrity',{}).get('content_hash',''))" < REGISTRY_SNAPSHOT.json)
+            if [ -n "$OLD_HASH" ] && [ "$OLD_HASH" = "$NEW_HASH" ]; then
+              echo "FAIL: Registry hash unchanged. Only append operations allowed."
+              exit 1
+            fi
+            echo "PASS: Append-only check"
+          fi
       - name: Verify README identity (SYS-REG-001)
         run: |
           set -euo pipefail

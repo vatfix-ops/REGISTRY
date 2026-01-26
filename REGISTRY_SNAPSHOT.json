@@ -1,4 +1,5 @@
 {
+  "LOCKED": true,
   "registry": "vatfix.eu",
   "snapshot_date": "2026-01-25",
   "policy": "APPEND-ONLY",
@@ -149,6 +150,6 @@
   ],
   "integrity": {
     "hash_algorithm": "SHA-256",
-    "content_hash": "13b8ab7c7cbcd57e206e58c488571aca6a45deb252f3b09538aa2125097a769a"
+    "content_hash": "53ac10ae991ce9bb9173cbd6c1e769a0cb92d123fc8ac4c793ac5816bf647907"
   }
 }
