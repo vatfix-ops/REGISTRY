@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+
 set -euo pipefail
 FILE="${1:-REGISTRY_SNAPSHOT.json}"
 HASH="$(cat "$FILE" | shasum -a 256 | awk '{print $1}')"

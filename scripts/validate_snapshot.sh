@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+
 set -euo pipefail
 FILE="${1:-REGISTRY_SNAPSHOT.json}"
 SCHEMA="schema/registry_snapshot.schema.json"
